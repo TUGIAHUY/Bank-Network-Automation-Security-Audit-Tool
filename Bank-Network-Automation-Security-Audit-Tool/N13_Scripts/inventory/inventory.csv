@@ -1,0 +1,8 @@
+host,device_type,username,password,secret,global_delay_factor,role
+192.168.243.129,cisco_ios,admin,cisco,cisco,4,gateway
+192.168.243.131,cisco_ios,admin,cisco,cisco,2,firewall
+192.168.243.200,cisco_ios,admin,cisco,cisco,2,core
+192.168.243.202,cisco_ios,admin,cisco,cisco,2,core
+192.168.243.201,cisco_ios,admin,cisco,cisco,2,dist
+192.168.243.203,cisco_ios,admin,cisco,cisco,2,dist
+192.168.243.204,cisco_ios,admin,cisco,cisco,2,access

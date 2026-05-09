@@ -1,0 +1,1543 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- HỖ TRỢ TIẾNG VIỆT ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+\usepackage{tikz}
+\usepackage{setspace}   % điều khiển giãn dòng cục bộ
+\usepackage{needspace}  % tránh tách heading ở cuối trang
+
+% --- ẢNH, BẢNG, SỐ LIỆU ---
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{threeparttable}
+\usepackage{float} % để dùng [H]
+\usepackage{multirow}
+\usepackage{makecell}
+
+% --- HỘP KẾT QUẢ ---
+\usepackage[most]{tcolorbox}
+\newenvironment{ketqua}{%
+  \begin{tcolorbox}[colback=gray!3,colframe=gray!40,title=KẾT QUẢ]%
+}{%
+  \end{tcolorbox}%
+}
+
+% Cấu hình siunitx cho số thập phân
+\sisetup{
+  output-decimal-marker = .,
+  table-number-alignment = center,
+  detect-weight = true,
+  detect-family = true
+}
+
+% --- TOÁN & TRÌNH BÀY ---
+\usepackage{amsmath, amssymb, amsfonts, bm}
+\usepackage{mathtools}             % mở rộng amsmath
+
+% Lề trang
+\usepackage[margin=2.5cm]{geometry}
+
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{placeins} % \FloatBarrier
+
+% --- MÀU, BẢNG MÀU ---
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+
+% --- LIÊN KẾT & THAM CHIẾU CHÉO ---
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black
+}
+
+\usepackage{titlesec}
+
+% --- HEADER / FOOTER ---
+\usepackage{fancyhdr}
+\pagestyle{fancy} % Áp dụng kiểu trang fancy cho toàn bộ tài liệu
+\renewcommand{\headrulewidth}{0.4pt} % Đường ngang ở đầu trang (dày 0.4pt)
+\renewcommand{\footrulewidth}{0.4pt} % Đường ngang ở cuối trang (dày 0.4pt)
+\fancyhead[L]{\small Chuyên ngành}
+\fancyhead[R]{\small Mạng máy tính và Truyền thông dữ liệu}
+\fancyfoot[L]{\small Học phần: Mạng máy tính nâng cao }
+\fancyfoot[C]{}
+\fancyfoot[R]{\small \thepage}
+
+% Đánh số sâu tới subsubsection; hiện trong ToC
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Đánh số phương trình theo subsubsection (vd 1.2.1)
+\numberwithin{equation}{subsubsection}
+
+\begin{document}
+
+%Trang bìa
+\begin{center}
+    {\Large TỔNG LIÊN ĐOÀN LAO ĐỘNG VIỆT NAM}\\[0.2CM]
+    {\Large \textbf{TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG}}\\[0.2CM]
+    {\Large \textbf{KHOA CÔNG NGHỆ THÔNG TIN}}\\[0.5CM]
+    \rule{4cm}{0.1mm}
+\end{center}
+\vspace{1cm}
+\begin{center}
+    \includegraphics[width=0.3\textwidth]{img/Logo.png}\\[1.5CM]
+    {\Huge \textbf{BÁO CÁO CUỐI KỲ}}\\[1CM]
+    {\LARGE \textbf{Môn học: Mạng máy tính nâng cao}}\\[1cm]
+    {\Large \textbf{Đề tài: Thiết kế mạng cho hệ thống ngân hàng nhỏ với yêu cầu bảo mật cao}}\\[1cm]
+    {\Huge \textbf{}}
+\end{center}
+\vspace{0.3cm}
+\begin{flushright}
+    {\large Giảng viên: TS. Trương Đình Tú  }\\[0.2cm]
+    {\large Người thực hiện: Trịnh Tiến Thịnh - 52200313}\\[0.2cm]
+    {\large Lê Thị Kim Huyền - 52200263}\\[0.2cm]
+    {\large Lê Nguyễn Cát Tường - 52300266}\\[0.2cm]
+    {\large Từ Gia Huy - 52200316}\\[0.2cm]
+    {\large Nhóm :13}
+\end{flushright}
+\vspace{1CM}
+\begin{center}
+    {\large TP.HỒ CHÍ MINH - 2025}
+\end{center}
+\newpage
+
+% LỜI CẢM ƠN
+\begin{titlepage}
+    \centering
+    
+    \vspace*{1cm}
+    
+    \textbf{\Large LỜI CẢM ƠN}\\[1cm]
+    
+    \normalsize
+    \hspace{0.8cm}Chúng tôi vô cùng biết ơn Thầy \textbf{TS. Trương Đình Tú} vì sự nhiệt huyết và kiến thức sâu rộng, kinh nghiệm mà Thầy đã truyền đạt trong khóa học “Mạng máy tính nâng cao". Chúng tơi luôn ghi nhớ sự tận tụy và nhiệt huyết của Thầy trong việc truyền đạt kiến thức và chia sẻ những bài giảng quý giá để chúng tôi có thêm động lực và niềm đam mê trong học tập. Chúng tôi luôn biết ơn Thầy vì đã đóng góp to lớn vào sự tiến bộ của chúng tôi trên con đường học tập và nghiên cứu. Chúng tôi cam kết sẽ áp dụng những kiến thức quý giá mà Thầy đã truyền đạt để hoàn thiện tốt hơn bài tập này. Chúng tôi cũng rất biết ơn sự hướng dẫn tận tình, quý báu của Thầy để chúng tôi có thể hoàn thành tốt bài tập này và áp dụng những tri thức quý báu này vào thực tiễn sau này. Chúng tôi cũng rất biết ơn sự hướng dẫn tận tình và sự cống hiến không ngừng của Thầy. Một lần nữa, chúng tôi xin gửi lời cảm ơn chân thành đến Thầy \textbf{TS. Trương Đình Tú} vì sự chỉ dẫn tận tình và sự cống hiến không ngừng của Thầy.\\
+    
+    \vspace*{0.5cm}
+    
+   \begin{center}
+    \textit{
+        \hspace*{6cm}TP. Hồ Chí Minh, Ngày 22 tháng 11 năm 2025\\
+        \hspace*{7cm}Tác giả\\
+        \hspace*{7cm}(ký và ghi rõ họ tên)\\
+        \vspace*{2cm}
+        \hspace*{7cm}Trịnh Tiến Thịnh\\
+        \hspace*{7cm}Lê Thị Kim Huyền\\
+        \hspace{7cm}Lê Nguyễn Cát Tường\\
+        \hspace{7cm}Từ Gia Huy\\
+        \vspace*{0.2cm}
+    }
+   \end{center}
+    
+    \vspace*{0.5cm}
+\end{titlepage}
+
+\newpage
+
+% Cam kết 
+\section*{\centering{CÔNG TRÌNH ĐƯỢC HOÀN THÀNH TẠI TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG}}
+
+\hspace{0.8cm}Chúng tôi xin cam đoan đây là công trình nghiên cứu của riêng chúng tôi và được sự hướng dẫn khoa học của thầy \textbf{Trương Đình Tú}. Các nội dung nghiên cứu, kết quả trong đề tài này là trung thực và chưa công bố dưới bất kỳ hình thức nào trước đây. Những số liệu trong các bảng biểu phục vụ cho việc phân tích, nhận xét, đánh giá được chính tác giả thu thập từ các nguồn khác nhau có ghi rõ trong phần tài liệu tham khảo.
+
+Ngoài ra, trong Dự án còn sử dụng một số nhận xét, đánh giá cũng như số liệu của các tác giả khác, cơ quan tổ chức khác đều có trích dẫn và chú thích nguồn gốc.
+
+\textbf{Nếu phát hiện có bất kỳ sự gian lận nào chúng tôi xin hoàn toàn chịu trách nhiệm về nội dung Dự án của mình}. Trường Đại học Tôn Đức Thắng không liên quan đến những vi phạm tác quyền, bản quyền do chúng tôi gây ra trong quá trình thực hiện (nếu có).
+
+\begin{center}
+    \textit{
+        \hspace*{6cm}TP. Hồ Chí Minh, Ngày 22 tháng 11 năm 2025\\
+        \hspace*{7cm}Tác giả\\
+        \hspace*{7cm}(ký và ghi rõ họ tên)\\
+        \vspace*{2cm}
+        \hspace*{7cm}Trịnh Tiến Thịnh\\
+        \hspace*{7cm}Lê Thị Kim Huyền\\
+        \hspace{7cm}Lê Nguyễn Cát Tường\\
+        \hspace{7cm}Từ Gia Huy\\
+        \vspace*{0.2cm}
+    }
+\end{center}
+\addcontentsline{toc}{section}{\textbf{Công trình được hoàn thành tại trường Đại học Tôn Đức Thắng}}
+\newpage
+
+% Mục lục
+\tableofcontents
+\newpage
+
+% Danh sách hình ảnh
+\listoffigures
+
+% Danh sách bảng
+\listoftables
+\newpage
+
+% Nội dung chính
+\begingroup
+\setstretch{1.15}                 % dãn dòng nhẹ, thẩm mỹ
+\setlength{\parskip}{0.35em}      % thêm khoảng cách giữa các đoạn
+
+\Needspace*{10\baselineskip}
+
+% =========================================================
+% CHƯƠNG I: NGUYÊN LÝ VÀ QUY TRÌNH LDA
+% =========================================================
+\section{CHƯƠNG I: MỤC TIÊU VÀ PHẠM VI DỰ ÁN } % (bạn chỉnh lại tiêu đề cho đủ nghĩa)
+
+\subsection{Mục tiêu}
+\hspace{0.8cm}Áp dụng các kỹ thuật bảo mật mạng ở cấp doanh nghiệp cho hệ thống dữ liệu nhạy cảm (ngân hàng, tài chính).
+
+Thiết kế và triển khai hạ tầng mạng an toàn cho một ngân hàng nhỏ để bảo vệ dữ liệu nhạy cảm, đảm bảo tính sẵn sàng, tính toàn vẹn và tính bảo mật của dịch vụ, đồng thời cung cấp khả năng giám sát, kiểm toán và truy cập từ xa an toàn cho nhân viên.
+
+\subsection{Phạm vi dự án}
+Sử dụng phần mềm GNS3 (Graphical Network Simulator 3)
+\begin{itemize}
+    \item \textbf{Phân vùng mạng: }Xây dựng kiến trúc ba lớp mạng: 
+    \begin{itemize}
+        \item \textbf{Internal: }mạng nội bộ cho hệ thống nội bộ, ứng dụng backend, workstation nhân viên, hệ thống quản trị.
+        \item \textbf{DMZ: }chứa Web Server, DB Server
+        \item \textbf{External: }kết nối ra ngoài.
+    \end{itemize}
+\end{itemize}
+\begin{itemize}
+    \item \textbf{Kiểm soát truy cập: }Dùng Extended ACL trên router / firewall để giới hạn lưu lượng tới database only từ các IP, port, giao thức được phép (ví dụ chỉ cho web server và admin management).
+\end{itemize}
+\begin{itemize}
+    \item \textbf{Giám sát và thu thập log: }
+    \begin{itemize}
+        \item Thiết lập Syslog tập trung (log server) lưu log từ firewall, router, switches, máy chủ.
+        \item Thiết lập SNMP (v2c hoặc v3 ưu tiên) để giám sát hiệu năng và trạng thái thiết bị; ưu tiên SNMPv3 cho bảo mật.
+    \end{itemize}
+\end{itemize}
+\begin{itemize}
+    \item \textbf{VNP Remote Access: }cấu hình VPN Remote Access cho nhân viên từ xa, phân quyền truy cập mạng cho các user.
+\end{itemize}
+\begin{itemize}
+    \item \textbf{Kiểm thử: }Kiểm tra logging: xác minh log capture, correlation, alerting; xuất báo cáo giám sát.
+\end{itemize}
+
+% =========================================================
+% CHƯƠNG II
+% =========================================================
+\section{CHƯƠNG II: SƠ ĐỒ MẠNG}
+
+\subsection{Sơ đồ mạng}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/topology.jpg}
+    \caption{Sơ đồ mạng}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{IP Address}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+       \textbf{Device Name}  & \textbf{Interface} & \textbf{IP Address} & \textbf{Default Gateway}  \\ \hline
+       L-PC-1 & NIC & 192.168.10.3/24 & 192.168.10.1 \\ \hline
+       PC-1 & NIC & 192.168.10.4/24 & 192.168.10.1 \\ \hline
+       PC-2 & NIC & 192.168.20.3/24 & 192.168.20.1 \\ \hline
+       PC-3 & NIC & 192.168.20.4/24 & 192.168.20.1 \\ \hline
+       PC-4 & NIC & 192.168.30.3/24 & 192.168.30.1 \\ \hline
+       PC-5 & NIC & 192.168.30.4/24 & 192.168.30.1 \\ \hline
+       WebServer & NIC & 172.16.50.10/24 & 172.16.50.1 \\ \hline
+       DBServer & NIC & 172.16.50.20/24 & 172.16.50.1 \\ \hline
+       SW-ACCESS1 & Vlan 10,99 & 192.168.10.2/24 & 192.168.10.1 \\ \hline
+       SW-ACCESS2 & Vlan 20 & 192.168.20.2/24 & 192.168.20.1 \\ \hline
+       SW-ACCESS3 & Vlan 30 & 192.168.30.2/24 & 192.168.30.1 \\ \hline
+       SW-DMZ & Vlan 50 & 172.16.50.2/24 & 172.16.50.1 \\ \hline
+       Router-Edge & Connect to FW-Router & 172.16.0.2/30 & \\ \hline
+\multirow{4}{*}{SW-CORE1} 
+       & Connect to FW-Router & 172.16.0.10/30 & \\ \cline{2-4}
+       & Connect to SW-CORE2 & 10.0.0.5/30 & \\ \cline{2-4}
+       & Connect to SW-DIS1  & 10.0.0.10/30 & \\ \cline{2-4}
+       & Connect to SW-DIS2  & 10.0.0.17/30 & \\ \hline
+\multirow{4}{*}{SW-CORE2} 
+        & Connect to FW-Router & 172.16.0.14/30 & \\ \cline{2-4}
+        &Connect to SW-CORE1 & 10.0.0.6/30 & \\ \cline{2-4}
+        &Connect to SW-DIS2 & 10.0.0.14/30 & \\ \cline{2-4}
+        &Connect to SW-DIS1 & 10.0.0.21/30 & \\ \hline
+\multirow{2}{*}{SW-DIS1} 
+        &Connect to SW-CORE1 & 10.0.0.9/30 & \\ \cline{2-4}
+        &Conncect to SW-DIS2 & 10.0.0.2/30 & \\ \hline
+\multirow{2}{*}{SW-DIS2} 
+        &Connect to SW-CORE2 & 10.0.0.13/30 & \\ \cline{2-4}
+        &Conncect to SW-DIS1 & 10.0.0.3/30 & \\ \hline
+\multirow{4}{*}{FW-Router} 
+        & Connect to SW-DMZ & 172.16.50.1/24 & \\ \cline{2-4}
+        &Connect to SW-CORE1 & 172.16.0.9/30 & \\ \cline{2-4}
+        &Connect to SW-CORE2 & 172.16.0.13/30 & \\ \cline{2-4}
+        &Connect to Router-Edge & 172.16.0.1/30 & \\ \hline
+               
+    \end{tabular}
+    \caption{IP Address}
+    \label{tab:placeholder}
+\end{table}
+\subsection{Chức năng thành phần}
+\begin{itemize}
+    \item[-] Mô hình mạng chuẩn ba lớp: \textbf{Core – Distribution – Access layer} theo mô hình 3 tầng.
+    \item[-] DMZ Zone cho Web/DB Server.
+    \item[-] Firewall Router phân tách DMZ – LAN – WAN.
+\end{itemize}
+
+\subsubsection{DMZ Zone}
+\begin{itemize}
+    \item \textbf{Mạng:} 172.16.50.0/24  
+    \item \textbf{Thiết bị:}
+    \begin{itemize}
+        \item WebServer: máy chủ chạy web.
+        \item DBServer: máy chủ cơ sở dữ liệu.
+        \item SW-DMZ: switch kết nối server vào DMZ.
+    \end{itemize}
+    \item \textbf{Vai trò:}
+    \begin{itemize}
+        \item Chứa các dịch vụ public (web/database) phải truy cập từ Internet.
+        \item Bị cô lập khỏi LAN để tăng bảo mật.
+        \item Chỉ cho phép Firewall quản lý lưu lượng vào/ra DMZ.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{FW-Router}
+\begin{itemize}
+    \item [-] FW-Router kết nối 3 vùng: DMZ - LAN - WAN.
+\end{itemize}
+\begin{itemize}
+    \item \textbf{Chức năng:}
+    \begin{itemize}
+        \item Kiểm soát truy cập giữa LAN – DMZ – Internet.
+        \item NAT hoặc chuyển tiếp truy cập từ ngoài vào WebServer.
+        \item Định tuyến nội bộ đến khối Core.
+        \item Áp dụng ACL để bảo vệ DMZ và LAN.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Router-Edge}
+\begin{itemize}
+    \item \textbf{Mạng: }172.16.0.0/30 (kết nối đến FW)
+    \item \textbf{Chức năng: }
+    \begin{itemize}
+        \item Là router biên kết nối ISP.
+        \item NAT ra Internet (NAT1).
+        \item Phân phối default route cho Firewall.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Core Layer (SW-CORE1 - SW-CORE2)}
+\begin{itemize}
+    \item \textbf{Chức năng: }
+    \begin{itemize}
+        \item Tầng lõi có tốc độ cao.
+        \item Chịu trách nhiệm chuyển mạch Layer 3 giữa VLAN.
+        \item Chạy routing nội bộ (OSPF/Static).
+        \item Tăng tính dự phòng (CORE1 – CORE2 chạy song song).
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Distribution Layer (SW-DIS1 - SW-DIS2)}
+\begin{itemize}
+    \item \textbf{Chức năng: }
+    \begin{itemize}
+        \item Thu gom lưu lượng từ các switch Access.
+        \item Thực thi Access Control.
+        \item Quản lý Spanning-tree, VLAN trunk.
+        \item Tạo tính dự phòng cho đường lên Core.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Access Layer (SW-ACCESS1 - ACCESS2 - ACCESS3)}
+\begin{itemize}
+    \item \textbf{Các mạng LAN:}
+    \begin{itemize}
+        \item ACCESS1: 192.168.10.0/24
+        \item ACCESS2: 192.168.20.0/24
+        \item ACCESS3: 192.168.30.0/24
+    \end{itemize}
+    \item \textbf{Chức năng: }
+    \begin{itemize}
+        \item Kết nối thiết bị người dùng cuối (PC1–PC5, Laptop).
+        \item Cấu hình Access VLAN.
+        \item Trunk lên Distribution.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Phân chia VLAN}
+\begin{table}[H]
+        \centering
+        \begin{tabular}{|c|c|c|}
+        \hline
+           \textbf{VLAN}  &\textbf{ Tên}  & \textbf{Thiết bị} \\ \hline
+           10 & Kế Toán & PC1, PC2\\ \hline
+           20 & Kỹ Thuật & PC3, PC4 \\ \hline
+           30 & Nhân Sự & PC5 \\ \hline
+           50 & DMZ-Vlan & Web/DBServer \\ \hline
+           99 & Management & L-PC1 \\ \hline
+        \end{tabular}
+        \caption{Phân chia Vlan}
+        \label{tab:my_label}
+    \end{table}
+\begin{itemize}
+    \item \textbf{Mục đích:}
+    \begin{itemize}
+        \item Tách lưu lượng từng phòng ban.
+        \item Tăng bảo mật.
+        \item Dễ quản lý băng thông & phân quyền.
+        \item VLAN 99 dành riêng cho quản lý thiết bị.
+    \end{itemize}
+\end{itemize}
+
+\section{CHƯƠNG III: CẤU HÌNH CHI TIẾT}
+\subsection{FW-Router}
+\begin{itemize}
+    \item Thiết lập user - domain:
+    \begin{itemize}
+    \item[-] \textbf{hostname FW-Router} → đặt tên thiết bị là FW-Router.
+    \item[-] \textbf{no ip domain-lookup} → tắt tính năng dịch tên miền tự động, tránh mất thời gian khi gõ sai lệnh.
+    \item[-] \textbf{username admin privilege 15 secret Admin123} → tạo user admin quyền quản trị cao nhất (privilege 15) với mật khẩu Admin123.
+    \item[-] \textbf{ip domain-name bank.local} → thiết lập tên miền cho thiết bị, dùng cho SSH.
+    \item[-] \textbf{crypto key generate rsa general-keys modulus 1024} → tạo khóa RSA 1024 bit để bật SSH.
+\end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình SSH:
+    \begin{itemize}
+        \item \textbf{line vty 0 4} → cấu hình cho 5 kết nối từ xa qua Telnet/SSH.
+        \item \textbf{login local} → bắt buộc login bằng user đã tạo (admin).
+        \item \textbf{transport input ssh} → chỉ cho phép SSH, Telnet bị khóa.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình ACL từ Internet:
+    \begin{itemize}
+        \item \textbf{ip access-list extended ACL\_FROM\_INTERNET} → Tạo một Extended Access Control List 
+        \item \textbf{permit icmp any any} → cho phép ping từ Internet vào Router/Firewall.
+        \item \textbf{permit tcp any host 172.16.50.10 eq 80} → cho phép truy cập HTTP vào Web server ở DMZ.
+        \item \textbf{permit tcp any host 172.16.50.10 eq 443} → cho phép HTTPS vào Web server.
+        \item \textbf{deny ip any any }→ chặn tất cả traffic Internet khác.
+    \end{itemize}
+    → \textbf{Mục đích: }bảo vệ Internal LAN và chỉ mở WebServer trong DMZ.
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình ACL từ DMZ ra ngoài:
+    \begin{itemize}
+        \item \textbf{ip access-list extended ACL\_FROM\_DMZ} → Tạo một Extended Access Control List
+        \item \textbf{permit tcp any any established} → cho phép traffic đã được khởi tạo từ ngoài DMZ (return traffic).
+        \item \textbf{deny ip 172.16.50.0 0.0.0.255 172.16.0.8 0.0.0.3} → chặn DMZ truy cập vào LAN nhạy cảm.
+        \item \textbf{deny ip 172.16.50.0 0.0.0.255 192.168.0.0 0.0.255.255} → chặn DMZ truy cập toàn bộ subnet Internal khác.
+        \item \textbf{permit ip any any} → cho phép DMZ truy cập Internet.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình ACL từ LAN/Internal:
+    \begin{itemize}
+        \item \textbf{ip access-list extended ACL\_FROM\_INSIDE} → Tạo một Extended Access Control List
+        \item \textbf{permit ip any any} → Cho phép Internal LAN toàn quyền ra DMZ và Internet.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình giao diện ra Internet:
+    \begin{itemize}
+        \item \textbf{interface FastEthernet0/1} → kết nối với ISP/Internet.
+        \item \textbf{ip address 172.16.0.1 255.255.255.252} → đặt địa chỉ IP public/giả lập Internet.
+        \item \textbf{ip nat outside} → đánh dấu đây là interface ngoài cho NAT.
+        \item \textbf{ip access-group ACL\_FROM\_INTERNET in} → áp dụng ACL từ Internet vào.
+        \item \textbf{no shutdown} → bật giao diện.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình cổng nối ISP
+    \begin{itemize}
+        \item \textbf{interface Fa0/1} → Đây là cổng hướng ra Internet.
+        \item \textbf{ip address 172.16.0.1 255.255.255.252} → IP thuộc dải /30, kết nối đến ISP (172.16.0.2).
+        \item \textbf{ip nat outside} → đánh dấu đây là cổng ngoài, dùng cho NAT ra Internet.
+        \item \textbf{ip access-group ACL\_FROM\_INTERNET in} → lọc gói từ Internet đi vào.
+        \item Router sẽ kiểm soát chặt chẽ lưu lượng vào.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình cổng nối LAN
+    \begin{itemize}
+        \item \textbf{interface FastEthernet1/0} → chọn interface kết nối vào LAN nội bộ.
+        \item \textbf{ip address 172.16.0.9 255.255.255.252} → IP của FW kết nối tới Core SW1.
+        \item \textbf{ip nat inside} → đánh dấu interface này thuộc “bên trong” để NAT.
+        \item \textbf{ip access-group ACL\_FROM\_INSIDE in} → áp ACL kiểm soát traffic đi vào từ LAN.
+        \item \textbf{no shutdown} → bật cổng.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình cổng nối SW\_CORE2
+    \begin{itemize}
+        \item \textbf{interface FastEthernet2/0} → chọn interface nối với Core SW2.
+        \item \textbf{ip address 172.16.0.13 255.255.255.252} → IP của FW kết nối tới Core SW2.
+        \item \textbf{ip nat inside} → đánh dấu là interface bên trong (internal NAT).
+        \item \textbf{ip access-group ACL\_FROM\_INSIDE in} → kiểm soát lưu lượng LAN vào firewall.
+        \item \textbf{no shutdown} → bật cổng.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình cổng DMZ
+    \begin{itemize}
+        \item \textbf{interface FastEthernet0/0} → chọn interface nối vùng DMZ.
+        \item \textbf{ip address 172.16.50.1 255.255.255.0} → IP gateway của DMZ.
+        \item \textbf{ip nat inside} → DMZ vẫn là vùng “inside” cho mục đích NAT.
+        \item \textbf{ip access-group ACL\_FROM\_DMZ in} → áp ACL để giới hạn traffic từ DMZ vào firewall.
+        \item \textbf{no shutdown} → bật cổng.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Định tuyến mặc định (ra Internet)
+    \begin{itemize}
+        \item \textbf{ip route 0.0.0.0 0.0.0.0 172.16.0.2} → gửi mọi traffic không biết đích ra ISP.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình OSPF quảng bá
+    \begin{itemize}
+        \item \textbf{router ospf 1} → bật tiến trình OSPF số 1.
+        \item \textbf{router-id 1.1.1.1 }→ đặt router-id cố định cho firewall.
+        \item \textbf{network 172.16.0.8 0.0.0.3 area 0} → quảng bá mạng LAN kết nối SW-CORE1.
+        \item \textbf{network 172.16.0.12 0.0.0.3 area 0} → quảng bá mạng LAN kết nối SW-CORE2.
+        \item \textbf{network 172.16.50.0 0.0.0.255 area 0} → quảng bá mạng DMZ.
+        \item \textbf{passive-interface FastEthernet0/1} → không gửi OSPF ra ISP tránh lộ thông tin.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item Cấu hình NAT Overload
+    \begin{itemize}
+        \item \textbf{access-list 100 permit ip 192.168.0.0 0.0.255.255 any }→ cho LAN được NAT ra Internet.
+        \item \textbf{access-list 100 permit ip 172.16.50.0 0.0.0.255 any} → cho DMZ được NAT ra Internet.
+        \item \textbf{ip nat inside source list 100 interface f0/1 overload} → NAT toàn bộ LAN + DMZ ra IP của Fa0/1.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Router-Edge}
+\begin{itemize}
+    \item Kết nối ra Internet
+    \begin{itemize}
+        \item \textbf{interface FastEthernet0/0 }→ cổng kết nối lên ISP/Internet.
+        \item \textbf{ip address dhcp} → nhận IP WAN từ ISP bằng DHCP (giả lập IP động).
+        \item \textbf{ip nat outside} → đánh dấu đây là interface "bên ngoài" cho NAT.
+        \item \textbf{no shutdown} → bật cổng để hoạt động.
+    \end{itemize}
+    \item Cổng kết nối xuống Firewall
+    \begin{itemize}
+        \item \textbf{interface f0/1} → interface nối với firewall (FW-Router).
+        \item \textbf{ip address 172.16.0.2 255.255.255.252} → IP phía router trong mạng /30 giữa Edge ↔ Firewall.
+        \item \textbf{no shut} → bật cổng.
+    \end{itemize}
+    \item Cấu hình Standard ACL dùng cho NAT
+    \begin{itemize}
+        \item \textbf{access-list 1 permit 172.16.0.0 0.0.255.255 }→ cho phép NAT toàn bộ mạng 172.16.x.x.
+    \end{itemize}
+    \item Đánh dấu interface NAT inside
+    \begin{itemize}
+        \item \textbf{interface FastEthernet0/1} → chọn cổng nối với Firewall.
+        \item \textbf{ip nat inside} → đánh dấu đây là interface nội bộ (inside NAT).
+    \end{itemize}
+    \item Cấu hình NAT Overload
+    \begin{itemize}
+        \item \textbf{interface FastEthernet0/0} → cổng hướng ra Internet.
+        \item \textbf{ip nat outside source list 1 interface FastEthernet0/0 overload}
+        \begin{itemize}
+            \item \textbf{ip nat outside source} → NAT theo kiểu Outside Source NAT (dùng cho mô hình đặc biệt).
+            \item \textbf{list 1} → dùng ACL 1 để xác định mạng cần NAT.
+            \item \textbf{interface FastEthernet0/0} → dùng IP được ISP cấp (DHCP) làm IP Public.
+            \item \textbf{overload} → bật NAT overload (1 IP Public dùng cho nhiều thiết bị bên trong → PAT)
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\subsection{SW-ACCESS1}
+\begin{itemize}
+\item Tạo Vlan:
+\begin{itemize}
+    \item hostname SW-ACCESS1
+    \item no ip routing → access switch không định tuyến L3, chỉ hoạt động Layer 2.
+    \item vlan 10
+    \item  name KETOAN
+    \item vlan 20
+    \item name KYTHUAT
+    \item vlan 30
+    \item name HR
+    \item vlan 99
+    \item  name MANAGEMENT
+\end{itemize}
+\item Trunking Protocol (kết nối lên distribution switch):
+\begin{itemize}
+    \item \textbf{interface range e1/1 , e2/1}
+    \item \textbf{switchport trunk encapsulation dot1q} → dùng chuẩn 802.1Q để tag VLAN.
+    \item \textbf{switchport mode trunk} → trunk, truyền tất cả VLAN 10, 20, 30, 99.
+    \item \textbf{bandwidth 1000000} → giả lập 1 Gbps, giúp các protocol sử dụng metric hợp lý.
+\end{itemize}
+\item Cấu hình cổng access cho Host Vlan 10
+\begin{itemize}
+    \item \textbf{interface e0/1}
+    \item \textbf{switchport mode access} → cổng chỉ nhận 1 VLAN.
+    \item \textbf{switchport access vlan 10} → host gắn vào cổng này thuộc VLAN 10 (Kế toán).
+    \item \textbf{spanning-tree portfast} → bật portfast, giảm thời gian chuyển port lên forwarding, phù hợp với host (PC).
+\end{itemize}
+\item Cấu hình IP quản lý trên VLAN 99
+\begin{itemize}
+    \item \textbf{interface vlan 99} → VLAN 99 là SVI quản lý switch.
+    \item  \textbf{ip address 192.168.99.11 255.255.255.0} → IP 192.168.99.11 dùng để quản lý switch từ xa (ping, SSH).
+    \item \textbf{no shutdown }→ bật Vlan.
+    \item \textbf{ip default-gateway 192.168.99.1 }→ Default gateway của switch → IP ảo HSRP trên SW-DIS1/DIS2 (VLAN 99).
+\end{itemize}
+\item Cổng kết nối máy Linux Admin:
+\begin{itemize}
+    \item \textbf{interface e0/0} → Host admin gắn vào e0/0 → VLAN 99 (Management).
+    \item  \textbf{switchport mode access}
+    \item \textbf{switchport access vlan 99}
+    \item \textbf{spanning-tree portfast} → Bật portfast → port lên forwarding ngay, tránh STP delay.
+    \item  \textbf{no shutdown}
+\end{itemize}
+\item Cấu hình SSH để quản lý từ Linux Admin:
+\begin{itemize}
+    \item \textbf{ip domain-name bank.local }→ tạo domain cho switch, cần cho RSA key.
+    \item \textbf{crypto key generate rsa} → tạo key RSA cho SSH.
+    \item \textbf{username admin privilege 15 secret Admin123} → tạo tài khoản admin để login SSH.
+    \item \textbf{ip ssh version 2} → bật SSH version 2 (bảo mật hơn).
+    \item \textbf{line vty 0 4} → cấu hình login cho 5 session VTY.
+    \item \textbf{transport input ssh} → chỉ cho phép SSH (không cho Telnet).
+\end{itemize}
+\end{itemize}
+\subsection{SW-ACCESS2}
+\begin{itemize}
+\item Đặt hostname
+\begin{itemize}
+    \item \textbf{hostname SW-ACCESS2}
+    \item \textbf{no ip routing}
+    \item \textbf{vlan 10,20,30,99}
+\end{itemize}
+\item Cấu hình uplink-trunk
+\begin{itemize}
+    \item \textbf{interface range e1/2, e2/2} → Các cổng uplink kết nối tới SW-DIS1 hoặc SW-DIS2.
+    \item \textbf{switchport trunk encapsulation dot1q }→ dùng chuẩn 802.1Q để tag VLAN.
+    \item \textbf{switchport mode trunk} → cho phép trunking, truyền tất cả VLAN 10,20,30,99.
+    \item \textbf{bandwidth 1000000} → giả lập băng thông 1 Gbps.\\
+    → Trunk này giống SW-ACCESS1, cho phép tất cả VLAN đi qua uplink.
+\end{itemize}
+\item Cấu hình các cổng access cho host
+\begin{itemize}
+    \item \textbf{interface e0/0}
+    \item \textbf{switchport mode access}
+    \item \textbf{switchport access vlan 10} → host gắn vào e0/0 thuộc VLAN 10.
+    \item \textbf{spanning-tree portfast}
+    \item \textbf{interface e0/1}
+    \item  \textbf{switchport mode access}
+\item  \textbf{switchport access vlan 20} → host gắn vào e0/1 thuộc VLAN 20.
+    \item \textbf{spanning-tree portfast}
+ → SW-ACCESS2 chỉ có 2 host demo trong lab: PC2 (VLAN10) và PC3 (VLAN20).
+\end{itemize}
+\item Cấu hình IP quản lý trên VLAN 99
+\begin{itemize}
+    \item \textbf{interface vlan 99}
+    \item  \textbf{ip address 192.168.99.12 255.255.255.0} → IP 192.168.99.12 → dùng để quản lý switch từ xa (ping, SSH, Telnet).
+    \item \textbf{ip default-gateway 192.168.99.1 }→ Cho phép switch truy cập mạng ngoài VLAN 99 hoặc quản lý từ xa..
+
+\end{itemize}
+\end{itemize}
+\subsection{SW-ACCESS3}
+\begin{itemize}
+\item  Đặt hostname
+\begin{itemize}
+    \item \textbf{hostname SW-ACCESS2}
+    \item \textbf{no ip routing}
+    \item \textbf{vlan 10,20,30,99}
+\end{itemize}
+\item Cấu hình uplink-trunk
+\begin{itemize}
+    \item \textbf{interface range e1/3, e2/3} → Các cổng uplink kết nối tới SW-DIS1 hoặc SW-DIS2.
+    \item \textbf{switchport trunk encapsulation dot1q }→ dùng chuẩn 802.1Q để tag VLAN.
+    \item \textbf{switchport mode trunk} → cho phép trunking, truyền tất cả VLAN 10,20,30,99.
+    \item \textbf{bandwidth 1000000} → giả lập băng thông 1 Gbps.\\
+    → Trunk này giống SW-ACCESS1, cho phép tất cả VLAN đi qua uplink.
+\end{itemize}
+\item Cấu hình cổng access cho host
+\begin{itemize}
+    \item \textbf{interface e0/0}
+    \item \textbf{switchport mode access}
+    \item \textbf{switchport access vlan 20} → PC4 gắn vào VLAN 20 (Kỹ thuật).
+    \item \textbf{spanning-tree portfast}
+    \item \textbf{interface e0/1}
+    \item  \textbf{switchport mode access}
+    \item \textbf{switchport access vlan 30 }→ PC5 gắn vào VLAN 30 (HR).
+    \item \textbf{spanning-tree portfast}
+\end{itemize}
+\item Cấu hình IP quản lý VLAN 99
+\begin{itemize}
+    \item \textbf{interface vlan 99}
+    \item  \textbf{ip address 192.168.99.13 255.255.255.0} → IP 192.168.99.13 → dùng để quản lý switch từ xa (ping, SSH, Telnet).
+    \item \textbf{ip default-gateway 192.168.99.1 }→ Cho phép switch truy cập mạng ngoài VLAN 99 hoặc quản lý từ xa..
+\end{itemize}
+\end{itemize}
+\subsection{Switch DMZ}
+\begin{itemize}
+    \item Tạo Vlan 50 phân vùng cho DMZ
+    \begin{itemize}
+        \item \textbf{hostname SW\_DMZ} → đặt hostname
+        \item \textbf{vlan 50\\ name DMZ\_Vlan} → Tạo VLAN ID 50 và đặt tên là DMZ\_VLAN.
+    \end{itemize}
+    \item Tạo cổng SVI
+    \begin{itemize}
+        \item Switch không có IP trên cổng vật lý → phải dùng SVI để quản lý (SSH, Telnet, SNMP, Ping…)
+        \item \textbf{interface vlan 50}
+        \item \textbf{ip address 172.16.50.2 255.255.255.0} →  IP quản lý switch: 172.16.50.2/24
+        \item \textbf{ip default-gateway 172.16.50.1} → Đặt default gateway là 172.16.50.1 
+    \end{itemize}
+    \item Cấu hình các cổng trong vlan 50
+    \begin{itemize}
+        \item \textbf{interface range e0/0-2}
+        \item \textbf{switchport mode access} → Cổng ở chế độ access port
+        \item \textbf{switchport access vlan 50} → Gán cổng vào vlan 50 → Các thiết bị cắm vào port này sẽ nằm trong DMZ 172.16.50.0/24.
+    \end{itemize}
+\end{itemize}
+
+\subsection{SW-CORE1}
+\begin{itemize}
+    \item Cấu hình OSPF
+    \begin{itemize}
+        \item \textbf{router ospf 1}
+        \item \textbf{router-id 2.2.2.1} → định danh cho OSPF.
+        \item \textbf{network 172.16.0.8 0.0.0.3 area 0} → quảng bá link tới FW-Router (1/2 host trên /30).
+        \item \textbf{network 10.0.0.0 0.0.0.255 area 0} → quảng bá mạng nội bộ Core → Distribution (dải 10.0.0.x).
+    \end{itemize}
+    \item Cấu hình các cổng Layer 3
+    \begin{itemize}
+        \item \textbf{interface e1/0} → kết nối lên FW-Router (link point-to-point).
+        \item \textbf{no switchport} → chuyển port từ L2 sang L3 để gán IP.
+        \item \textbf{ip address 172.16.0.10 255.255.255.252} → đặt IP cho liên kết với FW-Router.
+        \item \textbf{duplex full }→ thiết lập full-duplex để truyền dữ liệu tối đa.
+        \item \textbf{no shutdown }→ bật giao diện.
+    \end{itemize}
+    \item Cấu hình uplink ngang sang SW-CORE2
+    \begin{itemize}
+        \item \textbf{interface e0/0 }→ kết nối ngang sang SW-CORE2 (uplink dự phòng).
+        \item \textbf{no switchport} → chuyển sang L3 để định tuyến.
+        \item \textbf{ip address 10.0.0.5 255.255.255.252} → đặt IP point-to-point CORE1 ↔ CORE2.
+        \item \textbf{bandwidth 10000000 }→ khai báo băng thông 10Gbps cho routing protocol.
+        \item \textbf{duplex full }→ full-duplex.
+    \end{itemize}
+    \item Cấu hình link xuống SW-DIS1
+    \begin{itemize}
+        \item \textbf{interface e0/1} → kết nối xuống SW-DIS1 (Distribution 1).
+        \item \textbf{no switchport} → chuyển sang L3.
+        \item \textbf{ip address 10.0.0.10 255.255.255.252 → IP point-to-point CORE1} → DIS1.
+        \item \textbf{bandwidth 10000000} → khai báo băng thông cho routing protocol.
+        \item \textbf{duplex full }→ full-duplex.
+    \end{itemize}
+    \item Cấu hình link xuống SW-DIS2
+    \begin{itemize}
+        \item \textbf{interface e0/2 }→ kết nối xuống SW-DIS2 (Distribution 2).
+        \item \textbf{no switchport} → chuyển sang L3.
+        \item \textbf{ip address 10.0.0.17 255.255.255.252} → IP point-to-point CORE1 → DIS2.
+        \item \textbf{bandwidth 10000000 }→ khai báo băng thông cho routing protocol.
+        \item \textbf{duplex full} → full-duplex.
+    \end{itemize}
+\end{itemize}
+
+\subsection{SW-CORE2}
+\begin{itemize}
+\item Cấu hình OSPF
+\begin{itemize}
+    \item \textbf{router ospf 1}
+ \item \textbf{router-id 2.2.2.2}
+ \item \textbf{network 172.16.0.12 0.0.0.3 area 0}
+ \item \textbf{network 10.0.0.0 0.0.0.255 area 0}
+\end{itemize}
+    \item Cấu hình uplink lên Firewall
+    \begin{itemize}
+        \item \textbf{interface e2/0} → kết nối lên FW-Router (link point-to-point).
+        \item \textbf{no switchport} → chuyển port từ L2 sang L3 để gán IP.
+        \item \textbf{ip address 172.16.0.14 255.255.255.252} → đặt IP cho liên kết với FW-Router.
+    \end{itemize}
+    \item Cấu hình uplink ngang sang SW-CORE1
+    \begin{itemize}
+        \item \textbf{interface e0/0 }→ kết nối ngang sang SW-CORE1.
+        \item \textbf{no switchport} → chuyển sang L3.
+        \item \textbf{ip address 10.0.0.6 255.255.255.252} → IP point-to-point CORE2 ↔ CORE1.
+        \item \textbf{bandwidth 10000000 }→ khai báo băng thông 10Gbps cho routing protocol.
+        \item \textbf{duplex full }→ full-duplex.
+    \end{itemize}
+    \item Cấu hình link xuống SW-DIS2
+    \begin{itemize}
+        \item \textbf{interface e0/1} → kết nối xuống SW-DIS2 (Distribution 2).
+        \item \textbf{no switchport} → chuyển sang L3.
+        \item \textbf{ip address 10.0.0.14 255.255.255.252} → IP point-to-point CORE2 → DIS2.
+        \item \textbf{bandwidth 10000000} → khai báo băng thông cho routing protocol.
+        \item \textbf{duplex full} → full-duplex.
+    \end{itemize}
+    \item Cấu hình link xuống SW-DIS1
+    \begin{itemize}
+        \item \textbf{interface e1/0} → kết nối xuống SW-DIS1 (Distribution 1).
+        \item \textbf{no switchport} → chuyển sang L3.
+        \item \textbf{ip address 10.0.0.21 255.255.255.252} → IP point-to-point CORE2 → DIS1.
+        \item \textbf{bandwidth 10000000} → khai báo băng thông cho routing protocol.
+        \item \textbf{duplex full} → full-duplex.
+    \end{itemize}
+\end{itemize}
+
+\subsection{SW-DIS1}
+
+\begin{itemize}
+\item Cấu hình OSPF
+\begin{itemize}
+    \item \textbf{router ospf 1}
+    \item \textbf{router-id 3.3.3.1 }→ định danh OSPF.
+
+    \item \textbf{network 10.0.0.0/24 area 0 → uplink tới Core1/2.}
+
+    \item \textbf{network 192.168.10/20/30/99 → quảng bá các VLAN người dùng và VLAN quản lý xuống access switch, để các router khác trong OSPF biết}
+\end{itemize}
+    \item[-] \textbf{hostname SW-DIS1} → Đặt tên switch là SW-DIS1.
+    \item[-] \textbf{ip routing }→ Bật chức năng định tuyến trên switch L3.
+    \item[-] \textbf{vlan 10,20,30 }→ Tạo 3 VLAN (Vlan 10: Kế Toán, Vlan 20: Kỹ Thuật, vlan 30: HR).
+    \item Cấu hình uplink lên SW-CORE
+    \begin{itemize}
+        \item \textbf{interface e0/1}
+        \item \textbf{no switchport} → chuyển sang L3.
+        \item \textbf{ip address 10.0.0.9 255.255.255.252} → tạo liên kết point-to-point
+        \item \textbf{bandwidth 10000000} → khai báo băng thông cho routing protocol.
+        \item \textbf{interface e1/0}
+        \item \textbf{no switchport }→ chuyển sang L3
+        \item \textbf{ip address 10.0.0.22 255.255.255.252} → tạo liên kết point-to-point
+        \item \textbf{bandwidth 10000000} → khai báo băng thông cho routing protocol.
+    \end{itemize}
+    \item Cấu hình uplink sang SW-DIS2
+    \begin{itemize}
+        \item \textbf{interface e0/0 }→ Cổng e0/0 kết nối với SW-DIS2 để trao đổi HSRP/VRRP (Heartbeat) → đảm bảo redundancy.
+        \item \textbf{no switchport}
+        \item \textbf{ip address 10.0.0.2 255.255.255.252} → point-to-point giữa 2 switch distribution.
+    \end{itemize}
+    \item Cấu hình downlink trunk xuống Access
+    \begin{itemize}
+        \item \textbf{interface range e1/0-3} → Các cổng e1/0 → e1/3 là trunk kết nối xuống access switch.
+        \item \textbf{switchport trunk encapsulation dot1q} → dùng chuẩn 802.1Q để tag VLAN.
+        \item \textbf{switchport mode trunk} → trunking mode.
+        \item \textbf{bandwidth 1000000} → giả lập 1 Gbps.
+    \end{itemize}
+    \item Cấu hình Gateway HSRP cho các VLAN
+    \item Vlan 10
+    \begin{itemize}
+        \item \textbf{interface vlan 10}
+        \item \textbf{ip address 192.168.10.2 255.255.255.0 }→ địa chỉ IP của switch trong VLAN.
+        \item \textbf{standby 10 ip 192.168.10.1 → HSRP}: địa chỉ IP ảo 192.168.10.1 dùng làm default gateway cho host.
+        \item \textbf{standby 10 priority 150} → thiết lập ưu tiên trong HSRP (cao hơn sẽ là active).
+        \item \textbf{standby 10 preempt} → cho phép switch trở thành active khi có priority cao hơn.
+    \end{itemize}
+    \item Vlan 20
+    \begin{itemize}
+        \item interface vlan 20
+            \item \textbf{ip address 192.168.20.2 255.255.255.0} → IP thực của SW-DIS1 trên VLAN 20.
+             \item \textbf{standby 20 ip 192.168.20.1 }→ IP ảo HSRP dùng làm default gateway cho các host VLAN 20.
+    \end{itemize}
+    \item Vlan 30
+    \begin{itemize}
+        \item interface vlan 30
+        \item \textbf{ip address 192.168.30.2 255.255.255.0 }→ IP thực của switch trên VLAN 30.
+            \item \textbf{standby 30 ip 192.168.30.1} → IP ảo HSRP cho host VLAN 30.
+            \item \textbf{standby 30 priority 150} → SW-DIS1 ưu tiên cao hơn SW-DIS2 (mặc định 100), nên sẽ trở thành active HSRP cho VLAN 30.
+            \item \textbf{standby 30 preempt} → nếu SW-DIS1 vừa bật lên, nó sẽ chiếm quyền active nếu priority cao hơn.
+    \end{itemize}
+    \item Vlan 99
+    \begin{itemize}
+        \item \textbf{interface vlan 99 }→ VLAN 99 dùng cho quản lý switch (telnet/SSH, SNMP,...).
+        \item \textbf{ip address 192.168.99.2 255.255.255.0}
+        \item  \textbf{standby 99 ip 192.168.99.1}  → IP ảo HSRP cho host VLAN 99.
+        \item  \textbf{standby 99 priority 150}
+        \item  \textbf{standby 99 preempt}
+\end{itemize}
+\end{itemize}
+\subsection{SW-DIS2}
+\begin{itemize}
+\item Cấu hình OSPF (dự phòng nếu DIS1 gặp sự cố).
+\begin{itemize}
+    \item \textbf{router-id 3.3.3.2}
+    \item  \textbf{network 10.0.0.0 0.0.0.255 area 0}
+\item  \textbf{network 192.168.10.0 0.0.0.255 area 0}
+ \item \textbf{network 192.168.20.0 0.0.0.255 area 0}
+ \item \textbf{network 192.168.30.0 0.0.0.255 area 0}
+ \item \textbf{network 192.168.99.0 0.0.0.255 area 0}
+\end{itemize}
+    \item[-] \textbf{hostname SW-DIS2} → đặt tên switch là SW-DIS2.
+    \item[-] \textbf{ip routing} → bật Layer 3 routing trên switch (switch có thể định tuyến giữa các VLAN).
+    \item[-] \textbf{vlan 10,20,30} → các VLAN nội bộ
+    \begin{itemize}
+        \item \textbf{interface e0/1 }→ uplink tới Core switch, hoạt động như cổng L3
+        \item \textbf{no switchport} → chuyển cổng sang Layer 3
+        \item \textbf{ip address 10.0.0.13 255.255.255.252} →
+        \item \textbf{bandwidth 10000000} → giả lập băng thông 10 Gbps
+        \item \textbf{interface e0/2}  → uplink tới Core switch, hoạt động như cổng L3
+        \item \textbf{no switchport }→ chuyển cổng sang Layer 3
+        \item  \textbf{ip address 10.0.0.18 255.255.255.252} →
+        \item \textbf{bandwidth 10000000} → giả lập băng thông 10 Gbps
+        \item \textbf{interface e0/0} → kết nối tới SW-DIS1, dùng cho HSRP Heartbeat.
+        \item \textbf{no switchport }→ chuyển cổng sang Layer 3
+        \item \textbf{ip address 10.0.0.1 255.255.255.252} 
+    \end{itemize}
+    \item Trunking Protocol
+    \begin{itemize}
+        \item \textbf{interface range e2/0-3 }→ Các cổng nối xuống access switch, mang nhiều VLAN: 10, 20, 30, 99.
+        \item  \textbf{switchport trunk encapsulation dot1q} → sử dụng chuẩn 802.1Q để tag VLAN.
+        \item \textbf{switchport mode trunk }→ cổng trunk, chấp nhận nhiều VLAN.
+        \item \textbf{bandwidth 1000000} → giả lập 1 Gbps.
+    \end{itemize}
+    \item Cấu hình Gateway HSRP – từng VLAN
+    \item[*] Vlan 10 - Kế Toán :
+    \begin{itemize}
+        \item \textbf{interface vlan 10}
+        \item \textbf{ip address 192.168.10.3 255.255.255.0 }→ IP thực SW-DIS2: 192.168.10.3
+        \item  \textbf{standby 10 ip 192.168.10.1} → IP ảo HSRP: 192.168.10.1 → host trong VLAN 10 dùng làm default gateway.
+    \end{itemize}
+    \item[*] Vlan 20 - Kỹ Thuật:
+    \begin{itemize}
+        \item \textbf{interface vlan 20}
+        \item \textbf{ip address 192.168.20.3 255.255.255.0}
+        \item  \textbf{standby 20 ip 192.168.20.1}
+        \item  \textbf{standby 20 priority 150} → SW-DIS2 priority 150 + preempt → sẽ trở thành Active nếu priority cao nhất.
+        \item \textbf{standby 20 preempt}
+    \end{itemize}
+    \item[*] Vlan 30 - HR:
+    \begin{itemize}
+        \item \textbf{interface vlan 30}
+        \item \textbf{ip address 192.168.30.3 255.255.255.0}
+        \item \textbf{standby 30 ip 192.168.30.1}
+        \item \textbf{no shutdown}\\
+        → VLAN 30 → SW-DIS1 priority cao (150 + preempt), SW-DIS2 priority mặc định → SW-DIS1 Active, SW-DIS2 Standby.
+    \end{itemize}
+    \item[*] Vlan 99 - quản lý:
+    \begin{itemize}
+        \item \textbf{interface vlan 99}
+        \item \textbf{ip address 192.168.99.3 255.255.255.0}
+        \item  \textbf{standby 99 ip 192.168.99.1} 
+    \end{itemize}
+\end{itemize}
+    
+\subsection{Thiết lập Syslog}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/syslog.png}
+    \caption{Thiết lập Syslog}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item[-] \textbf{SYSLOG\_SERVER\_IP }→ IP máy chủ syslog, tất cả thiết bị sẽ gửi log về đây.
+\item[-] \textbf{logging host <IP>} → cấu hình thiết bị gửi log đến syslog server.
+\item[-] \textbf{logging trap debugging} → gửi tất cả log từ mức DEBUG trở lên (mức chi tiết nhất).
+\item[-] \textbf{service timestamps log datetime msec} → timestamp log có mili-giây, tiện cho phân tích log chính xác.
+\item[-] \textbf{logging on} → bật syslog trên thiết bị.
+\end{itemize} 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{img/syslog1.png}
+    \caption{Cấu hình Syslog(1)}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item [-] Đây là danh sách IP/loại thiết bị + thông tin login cho script.
+\item[-] Chia theo Edge/FW, Core, Distribution, Access → mô hình 3-tier Cisco.
+\item[-] secret → enable password để chạy lệnh ở mode privileged (enable)
+\end{itemize}
+\item.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/syslog2.png}
+    \caption{Cấu hình Syslog(2)}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item[-] Vòng lặp cấu hình lặp qua từng thiết bị.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/syslog3.png}
+    \caption{Cấu hình Syslog(3)}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item[-] Kết nối bật enable mode và đẩy cấu hình syslog.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/syslog4.png}
+    \caption{Cấu hình Syslog(4)}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item[-] Xử lý lỗi cú pháp.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/syslog5.png}
+    \caption{Thiết lập Syslog(5)}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item[-] In thông báo thành công và ngắt kết nối.
+\end{itemize}
+\subsubsection{Kiểm tra Thiết lập Syslog}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/check_syslog.png}
+    \caption{Kiểm tra Thiết lập Syslog}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Thiết lập SNMP}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/snmp.png}
+    \caption{Thiết lập SNMP}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item[-] Danh sách các thiết bị cần Thiết lập SNMP.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/snmp1.png}
+    \caption{Thiết lập SNMP(1)}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item[-] Bộ lệnh Thiết lập SNMP.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/snmp2.png}
+    \caption{Thiết lập SNMP(2)}
+    \label{fig:placeholder}
+\end{figure}
+\begin{itemize}
+    \item[-] Vòng lặp Thiết lập SNMP - Delay tránh lỗi IOU.
+    \item[-] Kết nối vào SSH và gửi toàn bộ SNMP chỉ trong 1 lần.
+\end{itemize}
+\begin{itemize}
+    \item[-] Lệnh kiểm tra quá trình Thiết lập SNMP lên từng thiết bị 
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/check_snmp1.png}
+    \caption{Thiết lập SNMP(3)}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsubsection{Kiểm tra Thiết lập SNMP}
+\begin{itemize}
+    \item[-] Kết quả script đang Thiết lập SNMP lên từng thiết bị.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/check_snmp.png}
+    \caption{Kiểm tra Thiết lập SNMP}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{itemize}
+    \item[-] Tất cả thiết bị đã được Thiết lập SNMP thành công.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/check-snmp.png}
+    \caption{Kiểm tra Thiết lập SNMP}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Cấu hình VPN REMOTE ACCESS}
+\begin{itemize}
+    \item[-] Thông tin router
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/vpn.png}
+        \caption{Cấu hình VPN}
+        \label{fig:placeholder}
+    \end{figure}
+    \item Bộ lệnh cấu hình (được sắp xếp theo trình tự an toàn).
+    \begin{itemize}
+        \item Cấu hình AAA chống lock SSH
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/VNP1.png}
+            \caption{Cấu hình VPN(1)}
+            \label{fig:placeholder}
+        \end{figure}
+        \item Tạo user login VPN và POOL IP
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/vpn2.png}
+            \caption{Cấu hình VPN(2)}
+            \label{fig:placeholder}
+        \end{figure}
+        \item Phase 1 – ISAKMP Policy
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/vpn3.png}
+            \caption{Cấu hình VPN(3)}
+            \label{fig:placeholder}
+        \end{figure}
+        \item Cấu hình Group Profile
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/vpn4.png}
+            \caption{Cấu hình VPN(4)}
+            \label{fig:placeholder}
+        \end{figure}
+        \item Phase 2 — Transform Set : Định nghĩa thuật toán mã hóa cho tunnel IPsec.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/vpn5.png}
+            \caption{Cấu hình VPN(5)}
+            \label{fig:placeholder}
+        \end{figure}
+        \item Dynamic Map - Dùng cho Remote Access VPN → nhận kết nối từ bất kỳ IP nào.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/vpn6.png}
+            \caption{Cấu hình VPN(6)}
+            \label{fig:placeholder}
+        \end{figure}
+        \item Crypto Map chính 
+        \begin{itemize}
+            \item Đính dynamic map vào crypto map
+            \item Gán AAA (VPN\_AUTH và VPN\_GROUP)
+            \item Cho phép router cấp IP cho VPN client
+        \end{itemize}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/vpn7.png}
+            \caption{Cấu hình VPN(7)}
+            \label{fig:placeholder}
+        \end{figure}
+        \item Áp dụng vào Interface e0/0 → Đây là cổng ra Internet → nơi nhận kết nối VPN Client.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/vpn8.png}
+            \caption{Cấu hình VPN(8)}
+            \label{fig:placeholder}
+        \end{figure}
+        \item Bắt đầu chạy - kết nối SSH
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/VPN9.png}
+            \caption{Cấu hình VPN(9)}
+            \label{fig:placeholder}
+        \end{figure}
+    \end{itemize}
+\end{itemize}
+
+\subsection{Cấu hình ACL}
+\begin{itemize}
+    \item[-] Khởi tạo thông tin thiết bị Firewall
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/acl.png}
+        \caption{Cấu hình ACL}
+        \label{fig:placeholder}
+    \end{figure}
+    \item[-] Xóa ACL cũ để tránh xung đột.
+    \item[-] Tạo mới ACL mở rộng (Extended ACL).
+    \item[-]Mạng quản trị 192.168.243.0/24
+    \item[-]VLAN 20 (IT) – 192.168.20.0/26
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/acl1.png}
+        \caption{Cấu hình ACL(1)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item[-] Cho phép tất cả các client sử dụng:
+    \begin{itemize}
+        \item DNS (53/UDP, 53/TCP)
+        \item HTTP (80/TCP)
+        \item HTTPS (443/TCP)
+        \item ICMP để kiểm tra kết nối (ping)
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/ACL3.png}
+        \caption{Cấu hình ACL(2)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item[-] Chặn VLAN Teller (BLOCK TELLER):
+    \begin{itemize}
+        \item Cấm VLAN Teller (192.168.10.0/24) truy cập Internet và ghi log mỗi lần vi phạm.
+    \end{itemize}
+    \item[-]Deny All cuối ACL
+    \begin{itemize}
+        \item Chặn toàn bộ kết nối còn lại.
+        \item Ghi log phục vụ kiểm tra an ninh.
+        \item Đây là nguyên tắc zero-trust: chỉ cho phép những gì được định nghĩa rõ ràng.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/ACL4.png}
+        \caption{Cấu hình ACL(3)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item[-]Gán ACL vào interface kết nối về Core
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/acl5.png}
+        \caption{Cấu hình ACL(4)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item[-]Triển khai cấu hình qua Netmiko
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/acl6.png}
+        \caption{Cấu hình ACL(5)}
+        \label{fig:placeholder}
+    \end{figure}
+\end{itemize}
+
+\section{CHƯƠNG IV: KIỂM THỬ VÀ KẾT QUẢ THỰC NGHIỆM}
+\subsection{Kiểm tra Vlan đã tạo}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/VLAN.png}
+    \caption{Kiểm tra Vlan}
+    \label{fig:placeholder}
+\end{figure}
+\subsection{Kiểm tra Trunking Protocol}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/trunk.png}
+    \caption{Kiểm tra Trunking}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Kiểm tra OSPF }
+\begin{itemize}
+    \item[-] SW-CORE1 đã thiết lập thành công OSPF adjacency với 4 router
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/ospf-1.png}
+    \caption{Kiểm tra OSPF}
+    \label{fig:placeholder}
+\end{figure}
+    \item[-] Bảng định tuyến của FW-Router sau khi OSPF được kích hoạt và học được các mạng LAN nội bộ.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/ospf-2.png}
+        \caption{Kiểm tra OSPF(1)}
+        \label{fig:placeholder}
+    \end{figure}
+\end{itemize}
+
+\subsection{Kiểm tra cấu hình HSRP}
+\begin{itemize}
+    \item[-] Giao thức dự phòng cổng mặc định HSRP được cấu hình trên các VLAN của switch Distribution 1. 
+    \item[-] Chia tải Active–Standby giữa SW-DIS1 và SW-DIS2, đảm bảo dự phòng gateway và tính sẵn sàng cao cho các VLAN trong hệ thống.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/hsrp.png}
+        \caption{Kiểm tra cấu hình HSRP}
+        \label{fig:placeholder}
+    \end{figure}
+\end{itemize}
+
+\subsection{Kiểm tra cấu hình VPN Remote Access}
+\begin{itemize}
+    \item[-] Import thư viện
+    \begin{itemize}
+        \item netmiko → SSH vào thiết bị Cisco.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_vpn.png}
+        \caption{Kiểm tra cấu hình VPN}
+        \label{fig:placeholder}
+    \end{figure}
+    \newpage\item[-] Thông tin Router
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_vpn1.png}
+        \caption{Kiểm tra cấu hình VPN(1)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item[-]Danh sách kiểm tra 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_vpn2.png}
+        \caption{Kiểm tra cấu hình VPN(2)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item SSH vào Router → Lấy Running-Config → DEBUG: Kiểm tra xem có lấy được Config không → Kiểm tra riêng interface e0/0
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_vpn3.png}
+        \caption{Kiểm tra cấu hình VPN(3)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item Kiểm tra riêng Interface e0/0 : crypto map mà không gắn vào interface → VPN không chạy.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_vpn5.png}
+        \caption{Kiểm tra cấu hình VPN(4)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item Tổng kết 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_vpn4.png}
+        \caption{Kiểm tra cấu hình VPN(5)}
+        \label{fig:placeholder}
+    \end{figure}
+    \newpage\item Trước khi cấu hình VPN
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/beforeConfig.png}
+        \caption{Kết quả trước khi cấu hình VPN}
+        \label{fig:placeholder}
+    \end{figure}
+    \newpage\item Cấu hình VPN thành công
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/afterConfig.png}
+        \caption{Kết quả cấu hình VPN thành công}
+        \label{fig:placeholder}
+    \end{figure}
+\end{itemize}
+
+\subsection{Kiểm tra cấu hình ACL}
+\begin{itemize}
+     \item Thông tin thiết bị Firewall
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_acl.png}
+        \caption{Kiểm tra cấu hình ACL}
+        \label{fig:placeholder}
+    \end{figure}
+   \item Danh sách các rule cần kiểm tra
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_acl1.png}
+        \caption{Kiểm tra cấu hình ACL(1)}
+        \label{fig:placeholder}
+    \end{figure}
+    
+    \item Kết nối SSH vào Firewall → Lấy toàn bộ cấu hình running-config
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_acl(2).png}
+        \caption{Kiểm tra cấu hình ACL(2)}
+        \label{fig:placeholder}
+    \end{figure}
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/CHECK_ACL.png}
+        \caption{Kiểm tra cấu hình ACL(3)}
+        \label{fig:placeholder}
+    \end{figure}
+    \item Kiểm tra từng rule trong ACL  
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/check_acl4.png}
+        \caption{Kiểm tra cấu hình ACL(4)}
+        \label{fig:placeholder}
+    \end{figure}
+     \item Kiểm tra ACL đã nối vào các Interface chưa và in ra kết quả
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\linewidth]{img/Demo.png}
+            \caption{Kiểm tra hoàn thành cấu hình ACL}
+            \label{fig:placeholder}
+        \end{figure}
+    
+    
+\end{itemize}
+
+\section{Chương V: TỰ ĐỘNG HÓA}
+
+
+\subsection{Backup}
+\begin{itemize}
+    \item Chức năng:
+    \begin{itemize}
+        \item \textbf{Tự động hoá backup:} Backup cấu hình của tất cả thiết bị Cisco chỉ bằng 1 lệnh chạy script
+        \item \textbf{SSH Automation (Netmiko):} Script đăng nhập tự động bằng SSH + enable mode
+        \item \textbf{Thu thập cấu hình đang chạy:} Lệnh show running-config được gửi đến từng thiết bị
+        \item \textbf{Lưu file theo timestamp:} Giúp quản lý phiên bản cấu hình theo ngày giờ
+        \item \textbf{Tạo thư mục lưu trữ:} Script tự tạo thư mục backups/ nếu chưa tồn tại
+        \item \textbf{Ghi log và báo cáo kết quả:} Hiển thị trạng thái từng thiết bị (thành công/thất bại)
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item[-] Tạo timestamp & thư mục backup
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/backup.png}
+    \caption{Backup}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{itemize}
+    \item[-]Danh sách các thiết bị
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/backup1.png}
+    \caption{Backup(1)}
+    \label{fig:placeholder}
+\end{figure}
+\newpage
+\begin{itemize}
+    \item[-] Kết nối vào SSH → Lấy full config của thiết bị → Lưu vào file riêng theo đúng hostname và in ra.
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/backup2.png}
+    \caption{Backup}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Mô phỏng hoạt động}
+\begin{itemize}
+    \item Bước 1: Chạy file Backup
+    \item Bước 2: Kiểm tra và tạo thư mục "Backups"
+    \item Bước 3: Script tự kết nối vào từng thiết bị bằng SSH
+    \item Bước 4: Tự động lưu file cấu hình
+    \item Bước 5: Lặp lại cho tất cả 7 thiết bị
+    \item Bước 6: Đưa ra kết quả
+\end{itemize}
+
+\subsubsection{Kiểm tra Backup}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/check_backup.png}
+    \caption{Kiểm tra backup}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+\subsection{Kết luận}
+Dựa trên yêu cầu của đề tài và kết quả triển khai trong hệ thống mạng ngân hàng mô phỏng, nhóm đã xây dựng thành công một kiến trúc mạng 3 vùng bảo mật chuẩn doanh nghiệp gồm: External – DMZ – Internal, đáp ứng các tiêu chí an toàn cho dữ liệu nhạy cảm trong môi trường tài chính/ngân hàng.
+\subsubsection{Phân vùng mạng rõ ràng:}
+\begin{itemize}
+    \item DMZ chứa Web Server và Database Server (172.16.50.0/24), được Firewall kiểm soát nghiêm ngặt.
+        \item Internal được chia VLAN theo từng phòng ban (Kế toán, Kỹ thuật, Nhân sự) giúp hạn chế broadcast và tăng phân quyền.
+        \item External kết nối với Router-Edge đóng vai trò gateway ra Internet.
+\end{itemize}
+\subsubsection{Cấu hình ACL}
+\begin{itemize}
+    \item Extended ACL kiểm soát truy cập chặt chẽ vào Database.
+    \item Chỉ WebServer và IP quản trị mới được phép truy cập DB.
+    \item Internet chỉ được phép truy cập HTTP/HTTPS vào Web Server.
+    \item DMZ bị chặn hoàn toàn truy cập trái phép vào LAN.
+\end{itemize}
+\subsubsection{Thiết lập Syslog & SNMP}
+\begin{itemize}
+    \item Hệ thống đã gửi log tập trung về Syslog Server giúp phục vụ giám sát – kiểm toán.
+    \item SNMP được triển khai để theo dõi trạng thái thiết bị, tải mạng, cảnh báo lỗi.
+    \item Tất cả thiết bị từ Access, Distribution, Core, Firewall đều được giám sát thống nhất.
+\end{itemize}
+\subsubsection{VPN Remote Access}
+\begin{itemize}
+    \item Nhân viên từ xa có thể truy cập an toàn thông qua IPsec VPN.
+    \item Gồm đầy đủ các thành phần: ISAKMP Policy, Transform-set, Dynamic-map, Crypto-map.
+    \item Đã kiểm thử thành công kết nối VPN trong chương kiểm thử.
+\end{itemize}
+\subsubsection{Kiểm thử – hệ thống vận hành đúng thiết kế}
+\begin{itemize}
+    \item OSPF hình thành adjacency đúng, học đầy đủ các mạng.
+    \item HSRP hoạt động cân bằng tải – dự phòng gateway Internal.
+    \item ACL chặn/cho phép đúng mong muốn, đã log lại đầy đủ.
+    \item Syslog/SNMP hoạt động ổn định.
+    \item Tự động hóa backup giúp tăng tính chuyên nghiệp và giảm rủi ro.
+\end{itemize}
+\subsection{Hướng phát triển}
+\begin{itemize}
+    \item Hoàn thiện cơ chế bảo mật nhiều lớp
+    \begin{itemize}
+        \item Bổ sung các giải pháp IDS/IPS để phát hiện và ngăn chặn sớm các mối đe dọa từ bên ngoài.
+        \item Áp dụng Web Application Firewall (WAF) nhằm tăng cường bảo vệ Web Server trong DMZ trước các hình thức tấn công phổ biến như SQL Injection, Cross-Site Scripting và các lỗ hổng ứng dụng khác.
+    \end{itemize}
+    \item Nâng cấp khả năng giám sát và phân tích hệ thống
+    \begin{itemize}
+        \item Chuyển từ SNMPv2 sang SNMPv3 nhằm tăng cường cơ chế mã hóa và xác thực.
+        \item Tích hợp các nền tảng SIEM như ELK, Splunk hoặc Graylog để hợp nhất log, phân tích hành vi và phát hiện bất thường theo thời gian thực.
+        \item Ứng dụng NetFlow/sFlow để giám sát lưu lượng chi tiết, hỗ trợ phân tích hiệu năng và truy vết sự cố.
+    \end{itemize}
+    \item Nâng cấp truy cập từ xa
+    \begin{itemize}
+        \item Tích hợp cơ chế xác thực đa yếu tố (MFA) nhằm tăng cường bảo mật khi đăng nhập ngoài mạng.
+        \item Phát triển lên SSL-VPN hoặc AnyConnect VPN, cho phép kết nối linh hoạt, dễ quản lý và an toàn hơn.
+    \end{itemize}
+    \item Kiểm thử bảo mật và đánh giá tuân thủ
+    \begin{itemize}
+        \item Penetration Testing định kỳ cho DMZ và các khu vực nhạy cảm.
+        \item Kiểm tra khả năng chống lại các hình thức tấn công phổ biến: DoS/DDoS, ARP spoofing, VLAN hopping, brute-force vào VPN.
+        \item Đánh giá tuân thủ với các tiêu chuẩn quốc tế như ISO 27001, PCI-DSS.
+    \end{itemize}
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\endgroup
+\newpage
+\section*{Tài liệu tham khảo}
+\begin{thebibliography}{9}
+
+\bibitem{syslog-snmp}
+Geeksforgeeks,
+\newblock \emph{Difference between SNMP and Syslog},
+\newblock Url: \href{https://www.geeksforgeeks.org/computer-networks/difference-between-snmp-and-syslog/}{Here}.
+
+\bibitem{netmiko-doc}
+Kirk Byers,
+\newblock\emph{Netmiko Documentation},
+\newblock Url: \href{https://ktbyers.github.io/netmiko/}{Here}
+
+\bibitem{config-ACL}
+Gurutech Networking Training,
+\newblock \emph{How to Configure Extended Access Control List}
+\newblock Url: \href{https://www.youtube.com/watch?v=6qfxl8jLbUg}{Here}
+
+\bibitem{netmiko-py}
+vnpro,
+\newblock \emph{Chương trình dùng ngôn ngữ Python và thư viện Netmiko để thực hiện truy cập SSH vào thiết bị mạng Cisco router}
+\newblock Url: \href{https://vnpro.vn/thu-vien/lab-viet-chuong-trinh-dung-ngon-ngu-python-va-thu-vien-netmiko-de-thuc-hien-truy-cap-ssh-vao-thiet-bi-mang-cisco-router-4379.html}{Here}
+\newblock Truy cập: 15/11/2025.
+
+\end{thebibliography}
+
+\end{document}

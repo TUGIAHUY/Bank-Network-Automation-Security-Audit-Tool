@@ -1,0 +1,49 @@
+Nov 21 21:25:23.703 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Nov 21 21:25:23.704 HYPERVISOR: Started on IP = 192.168.75.1, TCP port = 51306.
+Nov 21 21:25:23.901 HYPERVISOR: exec_cmd: hypervisor version 
+Nov 21 21:25:23.901 HYPERVISOR: exec_cmd: hypervisor working_dir D:\TDTU\0_IT\2_505046_Advanced_Computer_Network\GNS3\Lab\final-demo\project-files\dynamips 
+Nov 21 21:25:23.911 GENERAL: working_dir=D:\TDTU\0_IT\2_505046_Advanced_Computer_Network\GNS3\Lab\final-demo\project-files\dynamips
+Nov 21 21:25:23.911 HYPERVISOR: exec_cmd: hypervisor working_dir D:\TDTU\0_IT\2_505046_Advanced_Computer_Network\GNS3\Lab\final-demo\project-files\dynamips\4e9668c0-5566-4596-81e0-7c59be691e2d 
+Nov 21 21:25:23.911 GENERAL: working_dir=D:\TDTU\0_IT\2_505046_Advanced_Computer_Network\GNS3\Lab\final-demo\project-files\dynamips\4e9668c0-5566-4596-81e0-7c59be691e2d
+Nov 21 21:25:23.912 HYPERVISOR: exec_cmd: vm create ASA 1 c3745 
+Nov 21 21:25:23.913 VM: VM ASA created.
+Nov 21 21:25:23.914 HYPERVISOR: exec_cmd: vm set_con_tcp_port ASA 5000 
+Nov 21 21:25:23.914 HYPERVISOR: exec_cmd: c3745 get_mac_addr ASA 
+Nov 21 21:25:23.915 HYPERVISOR: exec_cmd: vm set_disk0 ASA 0 
+Nov 21 21:25:23.916 HYPERVISOR: exec_cmd: vm set_exec_area ASA 64 
+Nov 21 21:25:23.917 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:23.917 HYPERVISOR: exec_cmd: vm set_idle_pc ASA 0x60aa72bc 
+Nov 21 21:25:23.918 HYPERVISOR: exec_cmd: vm set_ios ASA D:/TDTU/0_IT/2_505046_Advanced_Computer_Network/GNS3/RouterDynamips/C3745-AD.BIN 
+Nov 21 21:25:23.919 HYPERVISOR: exec_cmd: c3745 set_mac_addr ASA c401.4790.0000 
+Nov 21 21:25:23.920 HYPERVISOR: exec_cmd: vm set_nvram ASA 256 
+Nov 21 21:25:23.920 HYPERVISOR: exec_cmd: vm set_ram ASA 256 
+Nov 21 21:25:23.921 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:23.921 HYPERVISOR: exec_cmd: vm slot_add_binding ASA 1 0 NM-1FE-TX 
+Nov 21 21:25:23.921 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:23.922 HYPERVISOR: exec_cmd: vm slot_add_binding ASA 2 0 NM-1FE-TX 
+Nov 21 21:25:23.923 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:23.923 HYPERVISOR: exec_cmd: vm slot_add_binding ASA 3 0 NM-1FE-TX 
+Nov 21 21:25:23.923 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:23.924 HYPERVISOR: exec_cmd: vm slot_add_binding ASA 4 0 NM-1FE-TX 
+Nov 21 21:25:23.924 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:23.925 HYPERVISOR: exec_cmd: vm slot_add_binding ASA 0 16 WIC-1T 
+Nov 21 21:25:23.925 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:23.926 HYPERVISOR: exec_cmd: vm slot_add_binding ASA 0 32 WIC-1T 
+Nov 21 21:25:23.926 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:23.926 HYPERVISOR: exec_cmd: vm slot_add_binding ASA 0 48 WIC-1T 
+Nov 21 21:25:25.106 HYPERVISOR: exec_cmd: nio create_udp udp-00875176-5e30-4aac-8799-c05691be3ae8 10001 127.0.0.1 10002 
+Nov 21 21:25:25.447 HYPERVISOR: exec_cmd: vm slot_add_nio_binding ASA 0 1 udp-00875176-5e30-4aac-8799-c05691be3ae8 
+Nov 21 21:25:25.448 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:25.502 HYPERVISOR: exec_cmd: nio create_udp udp-49b6df09-9a91-4e57-802f-590944ca8675 10004 127.0.0.1 10005 
+Nov 21 21:25:25.505 HYPERVISOR: exec_cmd: vm slot_add_nio_binding ASA 1 0 udp-49b6df09-9a91-4e57-802f-590944ca8675 
+Nov 21 21:25:25.505 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:25.575 HYPERVISOR: exec_cmd: nio create_udp udp-548b492e-b4f8-4922-8468-9c85968ad2e2 10007 127.0.0.1 10008 
+Nov 21 21:25:25.578 HYPERVISOR: exec_cmd: vm slot_add_nio_binding ASA 2 0 udp-548b492e-b4f8-4922-8468-9c85968ad2e2 
+Nov 21 21:25:25.579 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:25.629 HYPERVISOR: exec_cmd: nio create_udp udp-547d824c-136c-4110-8ca6-9f10e05c079f 10010 127.0.0.1 10011 
+Nov 21 21:25:25.632 HYPERVISOR: exec_cmd: vm slot_add_nio_binding ASA 0 0 udp-547d824c-136c-4110-8ca6-9f10e05c079f 
+Nov 21 21:25:25.633 HYPERVISOR: exec_cmd: vm get_status ASA 
+Nov 21 21:25:38.409 HYPERVISOR: exec_cmd: vm rename ASA FW-Router 
+Nov 21 21:30:52.500 HYPERVISOR: exec_cmd: vm get_status FW-Router 
+Nov 21 21:30:52.500 HYPERVISOR: exec_cmd: vm slot_remove_nio_binding FW-Router 0 1 
+Nov 21 21:30:52.503 HYPERVISOR: exec_cmd: nio delete udp-00875176-5e30-4aac-8799-c05691be3ae8 

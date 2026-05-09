@@ -1,0 +1,9 @@
+# Thư viện chính để kết nối SSH thiết bị mạng
+netmiko>=4.3.0
+
+# Thư viện hỗ trợ quản lý biến môi trường (đọc file .env sau này)
+python-dotenv>=1.0.0
+
+# (Tùy chọn) Thư viện giúp parse output lệnh show thành dạng bảng/JSON đẹp hơn
+ntc-templates>=3.0.0
+textfsm>=1.1.3
